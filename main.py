@@ -1,3 +1,7 @@
+from diagnosis import diagnose_fault
+from repair_advisor import repair_advice
+
+
 def detect_fault(voltage, current):
 
     if voltage == 0 and current == 0:
@@ -13,10 +17,21 @@ def detect_fault(voltage, current):
         return "Circuit Normal"
 
 
-voltage = 5.0
-current = 0.2
+def hardware_agent(voltage, current):
 
-result = detect_fault(voltage, current)
+    fault = detect_fault(voltage, current)
 
-print("AI HARDWARE AGENT")
-print("Fault Status:", result)
+    diagnosis = diagnose_fault(fault)
+
+    advice = repair_advice(fault)
+
+    print("\n===== AI HARDWARE AGENT =====")
+    print("Voltage:", voltage, "V")
+    print("Current:", current, "A")
+    print("Detected Fault:", fault)
+    print("Diagnosis:", diagnosis)
+    print("Repair Advice:", advice)
+
+
+# Test
+hardware_agent(3.2, 0.2)
